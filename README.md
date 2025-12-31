@@ -80,3 +80,14 @@ To retrain the decision tree with new data:
     ```bash
     python -m backend.train_model
     ```
+
+## Disclaimer
+
+### Important Notice
+This BaZi calculator is currently in **alpha testing** with a specific research objective. For this phase, we only require your **birth hour** (not minutes). This approach helps us focus on broader time segments for pattern analysis. 
+*Please note: Results are for reference only. For important life decisions, consult a qualified practitioner.*
+
+### Legal Disclaimer
+The content provided, including but not limited to recommendations, interpretations, and BaZi calculations, is intended solely for **informational and educational purposes**. We make no representations or warranties of any kind, express or implied, regarding the accuracy, reliability, or completeness of this information.
+
+This material **does not constitute professional advice**, and should not be relied upon for making personal, financial, or business decisions. By using this information, you acknowledge and agree that we shall not be held liable for any loss, damage, or consequences arising from its use. For personalised advice, please consult a licensed or qualified professional consultant.
