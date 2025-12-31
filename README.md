@@ -4,10 +4,15 @@ This repository contains the source code for the detailed Final Year Project (FY
 
 ## Project Details
 
-*   **Student Name**: [Your Name]
-*   **Student ID**: [Your Student ID]
-*   **Programme**: [e.g., Bachelor of Software Engineering (Hons)]
-*   **Supervisor**: [Supervisor Name]
+*   **Student 1 Name**: Chee Kar Hin | **Student ID**: D240082B
+*   **Student 2 Name**: Tua Jia Le | **Student ID**: D240111B
+*   **Course Code**: CSIS3103
+*   **Course Name**: Project II
+*   **Programme**: Diploma in Information Technology
+*   **Supervisor**: Ts. Chan Ler-Kuan
+*   **Co-Supervisor**: Noor Fatihah Binti Mazlam
+*   **Department**: Department of Computer Science
+*   **Faculty**: Faculty of Engineering and Information Technology
 *   **Institution**: Southern University College
 
 ---
