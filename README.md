@@ -1,2 +1,77 @@
-# MACHINE_LEARNING-BASED_ACADEMIC_PROFILING_VIA_VARK_MODEL_AND_FOUR_PILLARS_OF_DESTINIY
-CSIS3103 Project II
+# Machine Learning-Based Academic Profiling via VARK Model and Four Pillars of Destiny
+
+This repository contains the source code for the detailed Final Year Project (FYP) submitted to Southern University College. The project integrates traditional Chinese metaphysics (BaZi/Four Pillars of Destiny) with modern machine learning techniques to generate personalised academic profiles for students using the VARK learning model.
+
+## Project Details
+
+*   **Student Name**: [Your Name]
+*   **Student ID**: [Your Student ID]
+*   **Programme**: [e.g., Bachelor of Software Engineering (Hons)]
+*   **Supervisor**: [Supervisor Name]
+*   **Institution**: Southern University College
+
+---
+
+## Abstract
+
+This project aims to bridge the gap between ancient metaphysical personality profiling and contemporary educational psychology. By calculating the "Ten Gods" (Shi Shen) from a user's BaZi chart, the system utilises a Decision Tree classifier to predict their dominant VARK learning style (Visual, Auditory, Read/Write, Kinesthetic). Furthermore, it employs Generative AI (Google Gemini LLM) to synthesise these insights into actionable, personalised study recommendations.
+
+## key Features
+
+*   **BaZi Calculation Engine**: Accurate conversion of Solar dates to the Sexagenary Cycle (GanZhi) with support for "Unknown Time" input.
+*   **Ten Gods Profiling**: Extraction of metaphysical personality indicators (e.g., Direct Resource, Seven Killings).
+*   **Five Elements Visualisation**: Dynamic radar charts displaying the user's elemental balance (Wood, Fire, Earth, Metal, Water).
+*   **Intelligent Profiling**:
+    *   **Machine Learning**: Decision Tree model to classify learning styles.
+    *   **Generative AI**: Context-aware academic advice generated via the Google Gemini API.
+
+## Technology Stack
+
+*   **Backend**: Python (FastAPI, Uvicorn)
+*   **Frontend**: HTML5, CSS3, Vanilla JavaScript, Chart.js
+*   **AI & Machine Learning**: Scikit-Learn (Decision Tree), Google Generative AI (Gemini)
+*   **Core Libraries**: `lunar-python` (BaZi logic), `pandas`, `joblib`
+
+## Installation & Setup
+
+### Prerequisites
+*   Python 3.8+
+*   Git
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/[your-username]/[repo-name].git
+cd [repo-name]
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+Create a `.env` file in the root directory and add your Google Gemini API key:
+```ini
+GEMINI_API_KEY=your_api_key_here
+```
+
+### 4. Run the Application
+Start the local server:
+```bash
+uvicorn backend.main:app --reload
+```
+Access the application at: `http://localhost:8000`
+
+## Usage Guide
+1.  Enter birth details (Year, Month, Day, Time) on the home page.
+2.  If the birth time is unknown, check the "Unknown Time" box.
+3.  Click "Calculate".
+4.  View the generated BaZi chart, Five Elements radar chart, and the AI-generated Academic Profile.
+
+## Training the Model (Optional)
+To retrain the decision tree with new data:
+1.  Place your dataset in `data/bazi_data.csv`.
+2.  Run the training script:
+    ```bash
+    python -m backend.train_model
+    ```
