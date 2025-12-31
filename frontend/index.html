@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BaZi & Academic Profiling | 八字与学业分析</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Academic Profiling & BaZi <br> <span class="zh-title">八字与学业分析</span></h1>
+            <p class="subtitle">Discover your learning potential through ancient wisdom and modern AI.</p>
+        </header>
+
+        <main>
+            <section id="input-section" class="glass-panel">
+                <h2>Enter Your Details <span class="zh-sub">输入您的资料</span></h2>
+                <form id="bazi-form">
+                    <div class="form-group">
+                        <label>Gender <span class="zh-label">性别</span></label>
+                        <div class="radio-group">
+                            <label class="radio-btn">
+                                <input type="radio" name="gender" value="male" checked>
+                                <span>Male 男</span>
+                            </label>
+                            <label class="radio-btn">
+                                <input type="radio" name="gender" value="female">
+                                <span>Female 女</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Year <span class="zh-label">年</span></label>
+                            <input type="number" id="year" placeholder="YYYY" required min="1900" max="2100">
+                        </div>
+                        <div class="form-group">
+                            <label>Month <span class="zh-label">月</span></label>
+                            <select id="month" required>
+                                <option value="">Select</option>
+                                <!-- JS will populate -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Day <span class="zh-label">日</span></label>
+                            <select id="day" required>
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Time <span class="zh-label">时间</span></label>
+                        <div class="time-input-container">
+                            <input type="time" id="time">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="unknown-time">
+                                <span class="checkmark"></span>
+                                Unknown Time <span class="zh-label-sm">不知道具体时间</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate Analysis <span
+                            class="zh-btn">生成分析</span></button>
+                </form>
+            </section>
+
+            <section id="result-section" class="hidden">
+                <div class="glass-panel result-header">
+                    <h2>Your BaZi Chart <span class="zh-sub">你的八字命盘</span></h2>
+                </div>
+
+                <!-- Basic Analysis Section -->
+                <div class="glass-panel basic-panel">
+                    <h3>BaZi Analysis - Basic <span class="zh-sub">八字基础分析</span></h3>
+                    <div class="basic-info-grid" id="basic-info-display">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Four Pillars Table -->
+                <div class="glass-panel pillars-panel">
+                    <h3>Four Pillars <span class="zh-sub">四柱八字</span></h3>
+                    <div class="table-responsive">
+                        <table class="bazi-table" id="pillars-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Hour 时柱</th>
+                                    <th>Day 日柱</th>
+                                    <th>Month 月柱</th>
+                                    <th>Year 年柱</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ten Profiles (十神) Section -->
+                <div class="glass-panel ten-profiles-panel">
+                    <h3>Ten Profiles <span class="zh-sub">十神分析</span></h3>
+                    <div class="ten-profiles-grid" id="ten-profiles-display">
+                        <!-- Populated by JS -->
+                    </div>
+                    <p class="ten-profiles-note">
+                        <strong>Note:</strong> Scores are calculated based on the presence and strength of each profile
+                        in the four pillars and hidden stems.
+                    </p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Radar Chart -->
+                    <div class="glass-panel chart-panel">
+                        <h3>Five Elements Distribution <span class="zh-sub">五行分布</span></h3>
+                        <canvas id="elementsChart"></canvas>
+                    </div>
+
+                    <!-- Five Elements Table -->
+                    <div class="glass-panel elements-table-panel">
+                        <h3>Five Elements Details <span class="zh-sub">五行详情</span></h3>
+                        <div class="table-responsive">
+                            <table class="bazi-table" id="elements-table">
+                                <thead>
+                                    <tr>
+                                        <th>Element 元素</th>
+                                        <th>Score 分数</th>
+                                        <th>Percentage 百分比</th>
+                                        <th>Five Factor 五行属性</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="elements-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ten Profiles & Analysis -->
+                <div class="glass-panel analysis-panel">
+                    <h3>Academic Profiling & Recommendations <span class="zh-sub">学业分析与建议</span></h3>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-lang="en">English</button>
+                        <button class="tab-btn" data-lang="zh">中文</button>
+                    </div>
+                    <div id="analysis-content" class="analysis-content">
+                        <!-- AI Content -->
+                    </div>
+                </div>
+
+                <!-- Luck Pillars -->
+                <div class="glass-panel luck-panel">
+                    <h3>Luck Pillars (12 Decades) <span class="zh-sub">大运 (120年)</span></h3>
+                    <div class="luck-grid" id="luck-display">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <button id="reset-btn" class="btn-secondary">Analyze Another <span class="zh-btn">分析另一个</span></button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

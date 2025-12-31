@@ -1,0 +1,26 @@
+# Security
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Backend Model Artifacts (Optional - Uncheck if you want to push the trained model)
+# backend/model.joblib
+# backend/model_metadata.joblib

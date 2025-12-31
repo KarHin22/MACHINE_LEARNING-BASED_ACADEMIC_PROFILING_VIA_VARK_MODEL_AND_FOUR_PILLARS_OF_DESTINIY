@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+lunar-python
+pydantic
+python-dotenv
+scikit-learn
+joblib
+pandas
+google-generativeai
