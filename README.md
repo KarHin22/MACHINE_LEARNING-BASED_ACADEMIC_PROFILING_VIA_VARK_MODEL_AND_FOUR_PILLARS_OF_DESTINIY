@@ -21,7 +21,7 @@ This repository contains the source code for the detailed Final Year Project (FY
 
 This project aims to bridge the gap between ancient metaphysical personality profiling and contemporary educational psychology. By calculating the "Ten Gods" (Shi Shen) from a user's BaZi chart, the system utilises a Decision Tree classifier to predict their dominant VARK learning style (Visual, Auditory, Read/Write, Kinesthetic). Furthermore, it employs Generative AI (Google Gemini LLM) to synthesise these insights into actionable, personalised study recommendations.
 
-## key Features
+## Key Features
 
 *   **BaZi Calculation Engine**: Accurate conversion of Solar dates to the Sexagenary Cycle (GanZhi) with support for "Unknown Time" input.
 *   **Ten Gods Profiling**: Extraction of metaphysical personality indicators (e.g., Direct Resource, Seven Killings).
@@ -45,8 +45,8 @@ This project aims to bridge the gap between ancient metaphysical personality pro
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/[your-username]/[repo-name].git
-cd [repo-name]
+git clone https://github.com/KarHin22/MACHINE_LEARNING-BASED_ACADEMIC_PROFILING_VIA_VARK_MODEL_AND_FOUR_PILLARS_OF_DESTINIY.git
+cd MACHINE_LEARNING-BASED_ACADEMIC_PROFILING_VIA_VARK_MODEL_AND_FOUR_PILLARS_OF_DESTINIY
 ```
 
 ### 2. Install Dependencies
