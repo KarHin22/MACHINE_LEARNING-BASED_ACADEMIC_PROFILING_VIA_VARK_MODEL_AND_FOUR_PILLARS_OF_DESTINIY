@@ -170,13 +170,26 @@ document.addEventListener('DOMContentLoaded', () => {
             return `<span class="${colorClass} ${sizeClass}">${char}</span>`;
         };
 
+        // Helper to format character with bilingual text
+        const formatBilingual = (char, en, element, isBig = false) => {
+            if (!char) return '';
+            const colorClass = getElementClass(element);
+            const sizeClass = isBig ? 'big-char' : '';
+            return `
+                <div class="bilingual-cell">
+                    <span class="${colorClass} ${sizeClass}">${char}</span>
+                    <span class="bilingual-text">${en || ''}</span>
+                </div>
+            `;
+        };
+
         // Helper to render hour pillar (may be empty if time unknown)
         const renderHourStem = () => {
             if (!pillars.hour.stem) {
                 return '<span style="color: var(--text-muted); font-size: 0.9rem;">Unknown<br>未知</span>';
             }
             return `
-                ${formatChar(pillars.hour.stem, pillars.hour.stem_element, true)}
+                ${formatBilingual(pillars.hour.stem, pillars.hour.stem_en, pillars.hour.stem_element, true)}
                 <span class="ten-god-label">${pillars.hour.stem_ten_god}</span>
             `;
         };
@@ -185,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!pillars.hour.branch) {
                 return '<span style="color: var(--text-muted); font-size: 0.9rem;">Unknown<br>未知</span>';
             }
-            return formatChar(pillars.hour.branch, pillars.hour.branch_element, true);
+            return formatBilingual(pillars.hour.branch, pillars.hour.branch_en, pillars.hour.branch_element, true);
         };
 
         const renderHourHidden = () => {
@@ -193,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return '<span style="color: var(--text-muted); font-size: 0.8rem;">-</span>';
             }
             return hiddenStems.hour.map(h =>
-                `${formatChar(h.stem, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
+                `${formatBilingual(h.stem, h.stem_en, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
             ).join('<br>');
         };
 
@@ -202,41 +215,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td class="info-label">Stem<br>天干</td>
                 <td>${renderHourStem()}</td>
                 <td>
-                    ${formatChar(pillars.day.stem, pillars.day.stem_element, true)}
+                    ${formatBilingual(pillars.day.stem, pillars.day.stem_en, pillars.day.stem_element, true)}
                     <span class="ten-god-label">${pillars.day.stem_ten_god}</span>
                 </td>
                 <td>
-                    ${formatChar(pillars.month.stem, pillars.month.stem_element, true)}
+                    ${formatBilingual(pillars.month.stem, pillars.month.stem_en, pillars.month.stem_element, true)}
                     <span class="ten-god-label">${pillars.month.stem_ten_god}</span>
                 </td>
                 <td>
-                    ${formatChar(pillars.year.stem, pillars.year.stem_element, true)}
+                    ${formatBilingual(pillars.year.stem, pillars.year.stem_en, pillars.year.stem_element, true)}
                     <span class="ten-god-label">${pillars.year.stem_ten_god}</span>
                 </td>
             </tr>
             <tr>
                 <td class="info-label">Branch<br>地支</td>
                 <td>${renderHourBranch()}</td>
-                <td>${formatChar(pillars.day.branch, pillars.day.branch_element, true)}</td>
-                <td>${formatChar(pillars.month.branch, pillars.month.branch_element, true)}</td>
-                <td>${formatChar(pillars.year.branch, pillars.year.branch_element, true)}</td>
+                <td>${formatBilingual(pillars.day.branch, pillars.day.branch_en, pillars.day.branch_element, true)}</td>
+                <td>${formatBilingual(pillars.month.branch, pillars.month.branch_en, pillars.month.branch_element, true)}</td>
+                <td>${formatBilingual(pillars.year.branch, pillars.year.branch_en, pillars.year.branch_element, true)}</td>
             </tr>
             <tr>
                 <td class="info-label">Hidden Stems<br>藏干</td>
                 <td class="hidden-stems-row">${renderHourHidden()}</td>
                 <td class="hidden-stems-row">
                     ${hiddenStems.day.map(h =>
-            `${formatChar(h.stem, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
+            `${formatBilingual(h.stem, h.stem_en, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
         ).join('<br>')}
                 </td>
                 <td class="hidden-stems-row">
                     ${hiddenStems.month.map(h =>
-            `${formatChar(h.stem, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
+            `${formatBilingual(h.stem, h.stem_en, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
         ).join('<br>')}
                 </td>
                 <td class="hidden-stems-row">
                     ${hiddenStems.year.map(h =>
-            `${formatChar(h.stem, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
+            `${formatBilingual(h.stem, h.stem_en, h.element)}<span class="ten-god-label">${h.ten_god}</span>`
         ).join('<br>')}
                 </td>
             </tr>
@@ -306,8 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
             div.className = 'luck-card';
 
             // Color the gan and zhi characters based on their elements
-            const ganColored = lp.gan ? `<span class="char-${lp.gan_element.toLowerCase()}">${lp.gan}</span>` : '';
-            const zhiColored = lp.zhi ? `<span class="char-${lp.zhi_element.toLowerCase()}">${lp.zhi}</span>` : '';
+            // Use formatBilingual here for consistency
+            const ganColored = formatBilingual(lp.gan, lp.gan_en, lp.gan_element);
+            const zhiColored = formatBilingual(lp.zhi, lp.zhi_en, lp.zhi_element);
 
             div.innerHTML = `
                 <div class="luck-age">${lp.start_age} - ${lp.end_age}</div>

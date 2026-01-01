@@ -360,7 +360,30 @@ select:focus {
     font-weight: 700;
     margin: 0.5rem 0;
     line-height: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
 }
+
+/* Bilingual Styling */
+.bilingual-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+}
+
+.bilingual-text {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+
 
 .luck-element {
     font-size: 0.7rem;

@@ -2,6 +2,41 @@ from lunar_python import Solar, Lunar, EightChar
 from datetime import datetime
 
 class BaZiCalculator:
+    # Translation Dictionaries
+    STEMS_TRANSLATION = {
+        "甲": {"py": "Jia", "en": "Yang Wood"},
+        "乙": {"py": "Yi", "en": "Yin Wood"},
+        "丙": {"py": "Bing", "en": "Yang Fire"},
+        "丁": {"py": "Ding", "en": "Yin Fire"},
+        "戊": {"py": "Wu", "en": "Yang Earth"},
+        "己": {"py": "Ji", "en": "Yin Earth"},
+        "庚": {"py": "Geng", "en": "Yang Metal"},
+        "辛": {"py": "Xin", "en": "Yin Metal"},
+        "壬": {"py": "Ren", "en": "Yang Water"},
+        "癸": {"py": "Gui", "en": "Yin Water"}
+    }
+    
+    BRANCHES_TRANSLATION = {
+        "子": {"py": "Zi", "en": "Rat", "element": "Water"},
+        "丑": {"py": "Chou", "en": "Ox", "element": "Earth"},
+        "寅": {"py": "Yin", "en": "Tiger", "element": "Wood"},
+        "卯": {"py": "Mao", "en": "Rabbit", "element": "Wood"},
+        "辰": {"py": "Chen", "en": "Dragon", "element": "Earth"},
+        "巳": {"py": "Si", "en": "Snake", "element": "Fire"},
+        "午": {"py": "Wu", "en": "Horse", "element": "Fire"},
+        "未": {"py": "Wei", "en": "Goat", "element": "Earth"},
+        "申": {"py": "Shen", "en": "Monkey", "element": "Metal"},
+        "酉": {"py": "You", "en": "Rooster", "element": "Metal"},
+        "戌": {"py": "Xu", "en": "Dog", "element": "Earth"},
+        "亥": {"py": "Hai", "en": "Pig", "element": "Water"}
+    }
+    
+    ZODIAC_TRANSLATION = {
+        "鼠": "Rat", "牛": "Ox", "虎": "Tiger", "兔": "Rabbit",
+        "龙": "Dragon", "蛇": "Snake", "马": "Horse", "羊": "Goat",
+        "猴": "Monkey", "鸡": "Rooster", "狗": "Dog", "猪": "Pig"
+    }
+
     def __init__(self):
         pass
 
@@ -15,6 +50,15 @@ class BaZiCalculator:
             "酉": ["辛"], "戌": ["戊", "辛", "丁"], "亥": ["壬", "甲"]
         }
         return hidden_map.get(zhi_str, [])
+
+    def get_zodiac_en(self, zodiac_zh):
+        return self.ZODIAC_TRANSLATION.get(zodiac_zh, zodiac_zh)
+
+    def get_stem_info(self, stem):
+        return self.STEMS_TRANSLATION.get(stem, {"py": stem, "en": stem})
+
+    def get_branch_info(self, branch):
+        return self.BRANCHES_TRANSLATION.get(branch, {"py": branch, "en": branch})
 
     def get_element_for_gan(self, gan):
         """Get Five Element for a Heavenly Stem"""
@@ -199,12 +243,12 @@ class BaZiCalculator:
         }
         
         return {
-            "nobleman": ", ".join(nobleman_map.get(day_stem, ["-"])),
-            "sky_horse": sky_horse_map.get(year_branch, "-"),
-            "peach_blossom": peach_blossom_map.get(year_branch, "-"),
-            "intelligence": intelligence_map.get(day_stem, "-"),
-            "solitary": solitary_map.get(year_branch, "-"),
-            "lonesome": lonesome_map.get(year_branch, "-")
+            "nobleman": ", ".join([f"{v} {self.get_branch_info(v)['py']}" for v in nobleman_map.get(day_stem, ["-"])]),
+            "sky_horse": f"{sky_horse_map.get(year_branch, '-')} {self.get_branch_info(sky_horse_map.get(year_branch, '-'))['py'] if sky_horse_map.get(year_branch) else ''}",
+            "peach_blossom": f"{peach_blossom_map.get(year_branch, '-')} {self.get_branch_info(peach_blossom_map.get(year_branch, '-'))['py'] if peach_blossom_map.get(year_branch) else ''}",
+            "intelligence": f"{intelligence_map.get(day_stem, '-')} {self.get_branch_info(intelligence_map.get(day_stem, '-'))['py'] if intelligence_map.get(day_stem) else ''}",
+            "solitary": f"{solitary_map.get(year_branch, '-')} {self.get_branch_info(solitary_map.get(year_branch, '-'))['py'] if solitary_map.get(year_branch) else ''}",
+            "lonesome": f"{lonesome_map.get(year_branch, '-')} {self.get_branch_info(lonesome_map.get(year_branch, '-'))['py'] if lonesome_map.get(year_branch) else ''}"
         }
 
     def calculate(self, year, month, day, hour, minute=0, gender=1):
@@ -227,6 +271,8 @@ class BaZiCalculator:
         
         # Zodiac
         zodiac = lunar.getYearShengXiao()
+        zodiac_en = self.get_zodiac_en(zodiac)
+        zodiac_display = f"{zodiac_en} {zodiac}"
         
         # Gua
         gua_num = self.calculate_gua(lunar.getYear(), gender)
@@ -234,10 +280,16 @@ class BaZiCalculator:
         
         # Calculate Main Structure (命格)
         bazi = lunar.getEightChar()
+        # Calculate Main Structure (命格)
+        bazi = lunar.getEightChar()
         main_structure = self.calculate_main_structure(bazi)
         
         # Calculate Special Stars (神煞)
         shen_sha = self.calculate_special_stars(day_stem, year_pillar[1], day_pillar[1])
+        
+        # Day Master display
+        day_master_info = self.get_stem_info(day_stem)
+        day_master_display = f"{day_stem} ({day_master_info['en']})"
 
         # Hidden Stems
         hidden_stems = {
@@ -266,12 +318,18 @@ class BaZiCalculator:
             # Determine the dominant element (we'll use the stem's element as primary)
             dominant_element = gan_element if gan_element else zhi_element
             
+            # Get detailed info for bilingual display
+            gan_info = self.get_stem_info(gan) if gan else {"py": "", "en": ""}
+            zhi_info = self.get_branch_info(zhi) if zhi else {"py": "", "en": ""}
+            
             luck_pillars.append({
                 "start_age": dy.getStartAge(),
                 "end_age": dy.getEndAge(),
                 "gan_zhi": gan_zhi,
                 "gan": gan,
                 "zhi": zhi,
+                "gan_en": gan_info["py"],
+                "zhi_en": zhi_info["py"],
                 "gan_element": gan_element,
                 "zhi_element": zhi_element,
                 "dominant_element": dominant_element,
@@ -315,6 +373,18 @@ class BaZiCalculator:
                 "stem_ten_god": ten_gods_info["hour_stem"]
             }
         }
+        
+        # Add bilingual info to pillars
+        for pillar in pillars_with_elements.values():
+            if pillar["stem"]:
+                pillar["stem_en"] = self.get_stem_info(pillar["stem"])["py"]
+            else:
+                pillar["stem_en"] = "Unknown"
+                
+            if pillar["branch"]:
+                pillar["branch_en"] = self.get_branch_info(pillar["branch"])["py"]
+            else:
+                pillar["branch_en"] = "Unknown"
 
         # Add element info for hidden stems
         hidden_stems_with_elements = {}
@@ -354,7 +424,8 @@ class BaZiCalculator:
                 hidden_stems_with_elements[pillar_name].append({
                     "stem": hidden_stem,
                     "element": self.get_element_for_gan(hidden_stem),
-                    "ten_god": f"{ten_god_en} {ten_god_zh}" if ten_god_zh else ""
+                    "ten_god": f"{ten_god_en} {ten_god_zh}" if ten_god_zh else "",
+                    "stem_en": self.get_stem_info(hidden_stem)["py"]
                 })
 
         # Basic Analysis Structure
@@ -362,8 +433,9 @@ class BaZiCalculator:
             "solar_date": f"{year}-{month}-{day} {hour}:{minute}",
             "lunar_date": lunar.toString(),
             "gender": "Male (男)" if gender == 1 else "Female (女)",
-            "zodiac": zodiac,
-            "day_master": day_stem,
+            "gender": "Male (男)" if gender == 1 else "Female (女)",
+            "zodiac": zodiac_display,
+            "day_master": day_master_display,
             "life_star": gua_info,
             "main_structure": "食神 Eating God", # Mock/Placeholder for now
             "special_stars": shen_sha,
